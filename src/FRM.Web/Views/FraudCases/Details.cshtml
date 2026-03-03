@@ -1,0 +1,141 @@
+@model FRM.Models.FraudCase
+
+@{
+    ViewData["Title"] = $"Case {Model.CaseNumber}";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>@Model.Title</h1>
+            <p class="text-muted">Case #@Model.CaseNumber</p>
+        </div>
+        <div class="col-md-4 text-end">
+            @if (Model.Status != FRM.Models.InvestigationStatus.Closed)
+            {
+                <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning">Edit</a>
+                <form method="post" action="@Url.Action("CloseCase")" style="display: inline;">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Close this case?')">Close Case</button>
+                </form>
+            }
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Case Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Description</label>
+                            <p>@Model.Description</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Fraud Type</label>
+                            <p>
+                                <span class="badge bg-primary">@Model.FraudType</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Reported By</label>
+                            <p>@Model.ReportedBy</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Email</label>
+                            <p><a href="mailto:@Model.ReportedByEmail">@Model.ReportedByEmail</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Date Reported</label>
+                            <p>@Model.DateReported.ToString("MM/dd/yyyy HH:mm")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Estimated Amount</label>
+                            <p>
+                                @if (Model.EstimatedAmount.HasValue)
+                                {
+                                    <strong>$@Model.EstimatedAmount.Value:C</strong>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not specified</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Status</label>
+                        <p>
+                            <span class="badge" style="background-color: @GetStatusColor(Model.Status); padding: 8px 12px; font-size: 1em;">
+                                @Model.Status
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Priority</label>
+                        <p>
+                            <span class="badge" style="background-color: @GetPriorityColor(Model.Priority); padding: 8px 12px; font-size: 1em;">
+                                @Model.Priority
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Created</label>
+                        <p>@Model.CreatedDate.ToString("MM/dd/yyyy HH:mm")</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Last Modified</label>
+                        <p>@Model.ModifiedDate.ToString("MM/dd/yyyy HH:mm")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    string GetPriorityColor(FRM.Models.CasePriority priority) =>
+        priority switch
+        {
+            FRM.Models.CasePriority.Low => "#198754",
+            FRM.Models.CasePriority.Medium => "#ffc107",
+            FRM.Models.CasePriority.High => "#fd7e14",
+            FRM.Models.CasePriority.Urgent => "#dc3545",
+            _ => "#6c757d"
+        };
+
+    string GetStatusColor(FRM.Models.InvestigationStatus status) =>
+        status switch
+        {
+            FRM.Models.InvestigationStatus.Open => "#0d6efd",
+            FRM.Models.InvestigationStatus.InProgress => "#0dcaf0",
+            FRM.Models.InvestigationStatus.Pending => "#ffc107",
+            FRM.Models.InvestigationStatus.Closed => "#6c757d",
+            FRM.Models.InvestigationStatus.Archived => "#212529",
+            _ => "#6c757d"
+        };
+}

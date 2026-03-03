@@ -1,0 +1,105 @@
+@model FRM.Models.FraudCase
+
+@{
+    ViewData["Title"] = "Create Fraud Case";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Create New Fraud Case</h1>
+            <hr />
+
+            @if (!string.IsNullOrEmpty(ViewBag.Error))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Error:</strong> @ViewBag.Error
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Create" method="post" class="needs-validation">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Case Title</label>
+                    <input asp-for="Title" class="form-control" required />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="FraudType" class="form-label">Fraud Type</label>
+                            <select asp-for="FraudType" class="form-select" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="1">Identity Theft</option>
+                                <option value="2">Payment Fraud</option>
+                                <option value="3">Account Takeover</option>
+                                <option value="4">Benefits Fraud</option>
+                                <option value="5">Insurance Fraud</option>
+                                <option value="6">Document Fraud</option>
+                                <option value="7">Collusion</option>
+                                <option value="8">Other</option>
+                            </select>
+                            <span asp-validation-for="FraudType" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Priority" class="form-label">Priority</label>
+                            <select asp-for="Priority" class="form-select" required>
+                                <option value="">-- Select Priority --</option>
+                                <option value="1">Low</option>
+                                <option value="2">Medium</option>
+                                <option value="3">High</option>
+                                <option value="4">Urgent</option>
+                            </select>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="ReportedBy" class="form-label">Reported By</label>
+                            <input asp-for="ReportedBy" class="form-control" required />
+                            <span asp-validation-for="ReportedBy" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="ReportedByEmail" class="form-label">Email</label>
+                            <input asp-for="ReportedByEmail" type="email" class="form-control" />
+                            <span asp-validation-for="ReportedByEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EstimatedAmount" class="form-label">Estimated Amount ($)</label>
+                    <input asp-for="EstimatedAmount" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="EstimatedAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Create Case</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

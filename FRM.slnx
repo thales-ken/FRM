@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FRM.Business/FRM.Business.csproj" />
+    <Project Path="src/FRM.Data/FRM.Data.csproj" />
+    <Project Path="src/FRM.Models/FRM.Models.csproj" />
+    <Project Path="src/FRM.Web/FRM.Web.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,115 @@
+@model IEnumerable<FRM.Models.FraudCase>
+
+@{
+    ViewData["Title"] = "Fraud Cases";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Fraud Risk Management - Cases</h1>
+            <p class="text-muted">List of all fraud cases in the system</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="@Url.Action("Create")" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> New Case
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Error:</strong> @ViewBag.Error
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No fraud cases found. <a href="@Url.Action("Create")">Create a new case</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Case #</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                        <th>Reported</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.CaseNumber</strong></td>
+                            <td>@item.Title</td>
+                            <td>
+                                <span class="badge" style="background-color: #0d6efd;">
+                                    @item.FraudType
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge" style="background-color: @GetPriorityColor(item.Priority)">
+                                    @item.Priority
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge" style="background-color: @GetStatusColor(item.Status)">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.EstimatedAmount.HasValue)
+                                {
+                                    <span>$@item.EstimatedAmount.Value:C</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </td>
+                            <td>@item.DateReported.ToString("MM/dd/yyyy")</td>
+                            <td>
+                                <a href="@Url.Action("Details", new { id = item.Id })" class="btn btn-sm btn-info">View</a>
+                                <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-sm btn-warning">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@{
+    string GetPriorityColor(FRM.Models.CasePriority priority) =>
+        priority switch
+        {
+            FRM.Models.CasePriority.Low => "#198754",
+            FRM.Models.CasePriority.Medium => "#ffc107",
+            FRM.Models.CasePriority.High => "#fd7e14",
+            FRM.Models.CasePriority.Urgent => "#dc3545",
+            _ => "#6c757d"
+        };
+
+    string GetStatusColor(FRM.Models.InvestigationStatus status) =>
+        status switch
+        {
+            FRM.Models.InvestigationStatus.Open => "#0d6efd",
+            FRM.Models.InvestigationStatus.InProgress => "#0dcaf0",
+            FRM.Models.InvestigationStatus.Pending => "#ffc107",
+            FRM.Models.InvestigationStatus.Closed => "#6c757d",
+            FRM.Models.InvestigationStatus.Archived => "#212529",
+            _ => "#6c757d"
+        };
+}

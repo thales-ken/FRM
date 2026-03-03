@@ -1,0 +1,123 @@
+@model FRM.Models.FraudCase
+
+@{
+    ViewData["Title"] = $"Edit Case {Model.CaseNumber}";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Edit Fraud Case</h1>
+            <p class="text-muted">Case #@Model.CaseNumber</p>
+            <hr />
+
+            <form asp-action="Edit" method="post" class="needs-validation">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="CaseNumber" />
+                <input type="hidden" asp-for="DateReported" />
+                <input type="hidden" asp-for="CreatedDate" />
+                <input type="hidden" asp-for="CreatedBy" />
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Case Title</label>
+                    <input asp-for="Title" class="form-control" required />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="FraudType" class="form-label">Fraud Type</label>
+                            <select asp-for="FraudType" class="form-select" required>
+                                <option value="1">Identity Theft</option>
+                                <option value="2">Payment Fraud</option>
+                                <option value="3">Account Takeover</option>
+                                <option value="4">Benefits Fraud</option>
+                                <option value="5">Insurance Fraud</option>
+                                <option value="6">Document Fraud</option>
+                                <option value="7">Collusion</option>
+                                <option value="8">Other</option>
+                            </select>
+                            <span asp-validation-for="FraudType" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Priority" class="form-label">Priority</label>
+                            <select asp-for="Priority" class="form-select" required>
+                                <option value="1">Low</option>
+                                <option value="2">Medium</option>
+                                <option value="3">High</option>
+                                <option value="4">Urgent</option>
+                            </select>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label">Status</label>
+                            <select asp-for="Status" class="form-select" required>
+                                <option value="1">Open</option>
+                                <option value="2">In Progress</option>
+                                <option value="3">Pending</option>
+                                <option value="4">Closed</option>
+                                <option value="5">Archived</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Date Reported</label>
+                            <input type="text" class="form-control" value="@Model.DateReported.ToString("MM/dd/yyyy HH:mm")" disabled />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="ReportedBy" class="form-label">Reported By</label>
+                            <input asp-for="ReportedBy" class="form-control" required />
+                            <span asp-validation-for="ReportedBy" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="ReportedByEmail" class="form-label">Email</label>
+                            <input asp-for="ReportedByEmail" type="email" class="form-control" />
+                            <span asp-validation-for="ReportedByEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EstimatedAmount" class="form-label">Estimated Amount ($)</label>
+                    <input asp-for="EstimatedAmount" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="EstimatedAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
